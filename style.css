@@ -97,6 +97,7 @@ header {
   pointer-events: none;
 }
 .panel,
+#appearance,
 #file-menu,
 dialog {
   background: light-dark(white, #292a2e);
@@ -260,6 +261,32 @@ dd {
   margin: 0;
   color: light-dark(#666, #bfc0c6);
 }
+#appearance {
+  inset: 76px 20px auto auto;
+  margin: 0;
+  padding: 6px;
+  width: 184px;
+  color: inherit;
+}
+#appearance strong {
+  display: block;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+#appearance button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 10px;
+  gap: 10px;
+}
+#appearance button[aria-pressed="true"] {
+  color: inherit;
+  background: light-dark(#fff0ea, #49352e);
+}
+#appearance button[aria-pressed="true"]::after {
+  content: "✓";
+  margin-left: auto;
+}
 @media (max-width: 680px) {
   header {
     font-size: 0;
@@ -275,6 +302,9 @@ dd {
   }
   #tools {
     left: 40%;
+  }
+  #appearance {
+    inset: 60px 8px auto auto;
   }
   .panel {
     padding: 4px;

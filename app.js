@@ -17,6 +17,20 @@ const icons = {
   ],
   undo: ["Undo", "M9 5l-6 6 6 6M3 11h11q7 0 7 8"],
   redo: ["Redo", "M15 5l6 6-6 6M21 11H10q-7 0-7 8"],
+  appearance: [
+    "Appearance",
+    "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2a10 10 0 0 0 0 20Z",
+    true,
+  ],
+  light: [
+    "Light",
+    "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
+  ],
+  dark: ["Dark", "M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"],
+  system: [
+    "System",
+    "M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM12 17v4M8 21h8",
+  ],
   help: [
     "Shortcuts (?)",
     "M22 12a10 10 0 11-20 0 10 10 0 1120 0M9 9a3 3 0 115 2q-2 1-2 3m0 3h.01",
@@ -44,7 +58,7 @@ function icon(name) {
 }
 for (const [id, names] of Object.entries({
   tools: "select hand | add",
-  history: "undo redo | help",
+  history: "undo redo | appearance help",
   zoom: "out reset in | fit",
   layers: "top up down bottom | duplicate remove",
 })) {
@@ -57,6 +71,33 @@ for (const [id, names] of Object.entries({
     )
     .join("");
 }
+const appearance = $("#appearance");
+const toggle = $('[data-action="appearance"]');
+toggle.removeAttribute("data-action");
+toggle.popoverTargetElement = appearance;
+const scheme = document.documentElement.style;
+const choices = appearance.querySelectorAll("button");
+function reflectTheme() {
+  for (const choice of choices)
+    choice.setAttribute(
+      "aria-pressed",
+      choice.value === (scheme.colorScheme || "system"),
+    );
+}
+for (const choice of choices) {
+  choice.insertAdjacentHTML("afterbegin", icon(choice.value));
+  choice.onclick = () => {
+    scheme.colorScheme = choice.value === "system" ? "" : choice.value;
+    reflectTheme();
+    appearance.hidePopover();
+    try {
+      localStorage.setItem("pinboard.theme", choice.value);
+    } catch {
+      notice("Appearance changed for this session only");
+    }
+  };
+}
+reflectTheme();
 $("dl").innerHTML = Object.entries({
   Paste: mod + " V",
   Select: "V",

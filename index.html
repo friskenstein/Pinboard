@@ -7,6 +7,13 @@
       content="width=device-width, initial-scale=1, maximum-scale=1"
     />
     <title>Pinboard</title>
+    <script>
+      try {
+        const mode = localStorage.getItem("pinboard.theme");
+        if (mode === "light" || mode === "dark")
+          document.documentElement.style.colorScheme = mode;
+      } catch {}
+    </script>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
@@ -80,8 +87,14 @@
     <nav
       class="panel"
       id="history"
-      aria-label="History and help"
+      aria-label="History, appearance and help"
     ></nav>
+    <div id="appearance" popover role="group" aria-label="Appearance">
+      <strong>Appearance</strong>
+      <button value="light">Light</button>
+      <button value="dark">Dark</button>
+      <button value="system">System</button>
+    </div>
     <section id="empty">
       <img src="photos.svg" width="244" height="182" alt="" />
       <h1>Paste an image to start</h1>
