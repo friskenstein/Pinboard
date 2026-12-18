@@ -1,0 +1,11 @@
+{
+  "name": "pinboard",
+  "private": true,
+  "scripts": {
+    "dev": "bun server.js",
+    "start": "bun server.js"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4"
+  }
+}

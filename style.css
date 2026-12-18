@@ -1,0 +1,361 @@
+:root {
+  color-scheme: light dark;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  font:
+    14px -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: light-dark(#242422, #f5f4f0);
+  user-select: none;
+  touch-action: none;
+}
+#canvas {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: light-dark(#faf9f6, #191a1d)
+    radial-gradient(light-dark(#d7d6d1, #38393e) 0.9px, transparent 1px) 0
+    0/24px 24px;
+}
+#canvas.over {
+  box-shadow: inset 0 0 0 4px coral;
+}
+#world,
+#world img,
+#selection,
+#selection i {
+  position: absolute;
+  transform-origin: 0 0;
+}
+#world img {
+  cursor: move;
+}
+#selection {
+  outline: 2px solid #fc6942;
+  pointer-events: none;
+}
+#selection i {
+  background: white;
+  border: 2px solid #fc6942;
+  border-radius: 3px;
+  width: 12px;
+  height: 12px;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  cursor: nwse-resize;
+}
+[data-corner$="e"] {
+  left: 100%;
+}
+[data-corner^="s"] {
+  top: 100%;
+}
+#selection :is([data-corner="ne"], [data-corner="sw"]) {
+  cursor: nesw-resize;
+}
+#canvas.hand * {
+  pointer-events: none;
+}
+#canvas.hand {
+  cursor: grab;
+}
+#canvas.dragging {
+  cursor: grabbing;
+}
+header,
+.panel,
+#count,
+dialog > div,
+button {
+  display: flex;
+  align-items: center;
+}
+header,
+.panel,
+#count,
+#empty,
+#toast {
+  position: fixed;
+}
+header {
+  left: 22px;
+  top: 24px;
+  gap: 8px;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  pointer-events: none;
+}
+.panel,
+#file-menu,
+dialog {
+  background: light-dark(white, #292a2e);
+  border: 1px solid light-dark(#0001, #ffffff1c);
+  border-radius: 15px;
+  box-shadow:
+    0 3px 12px #3122080b,
+    0 1px 3px #3122080d;
+}
+.panel {
+  padding: 5px;
+  gap: 3px;
+}
+#tools,
+#layers,
+#toast {
+  left: 50%;
+  transform: translateX(-50%);
+}
+#tools {
+  top: 18px;
+}
+#history {
+  right: 20px;
+  top: 18px;
+}
+#zoom {
+  bottom: 20px;
+  left: 20px;
+}
+#layers {
+  top: 80px;
+}
+#count {
+  bottom: 26px;
+  right: 24px;
+  gap: 7px;
+  color: light-dark(#686862, #bbbcc0);
+  font-size: 13px;
+  background: light-dark(#faf9f6ed, #191a1ded);
+  padding: 7px 10px;
+  border-radius: 10px;
+  pointer-events: none;
+}
+button {
+  color: inherit;
+  justify-content: center;
+  cursor: pointer;
+  background: none;
+  font: inherit;
+  border: none;
+  border-radius: 10px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0;
+}
+button:hover {
+  background: light-dark(#f3f2ef, #393b41);
+}
+button:disabled {
+  color: light-dark(#c2c2bf, #74767d);
+  cursor: default;
+  background: none;
+}
+button[aria-pressed="true"] {
+  background: #ff784f;
+  color: #221c18;
+}
+button[data-action="reset"] {
+  font-size: 13px;
+  font-weight: 600;
+  width: 55px;
+}
+.panel b {
+  width: 1px;
+  height: 22px;
+  background: light-dark(#e6e5e2, #44454b);
+  margin: 0 4px;
+}
+#empty {
+  text-align: center;
+  left: 50%;
+  top: 49%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 100%;
+}
+h1 {
+  font-size: 28px;
+  letter-spacing: -1px;
+  margin: 17px 0 10px;
+}
+p {
+  font-size: 15px;
+  color: light-dark(#706f69, #bfc0c6);
+  margin: 0 0 25px;
+}
+kbd {
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 13px;
+  display: inline-block;
+  background: light-dark(white, #303137);
+  border: 1px solid light-dark(#deddd9, #515359);
+  box-shadow: 0 1px 1px #0001;
+  border-radius: 5px;
+  min-width: 23px;
+  padding: 3px 5px;
+  color: light-dark(#484843, #e3e3e6);
+  text-align: center;
+}
+#empty button,
+#toast {
+  background: light-dark(#242422, #f5f4f0);
+  color: light-dark(white, #191a1d);
+  padding: 0 19px;
+  height: 44px;
+  font-weight: 550;
+  gap: 8px;
+  pointer-events: auto;
+  margin: auto;
+  box-shadow: 0 2px 4px #0002;
+}
+#empty button:hover {
+  background: light-dark(#403f3c, #dededc);
+}
+#empty span {
+  font-size: 21px;
+  font-weight: 400;
+}
+#toast {
+  bottom: 85px;
+  line-height: 44px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+dialog {
+  padding: 20px 24px;
+  width: min(410px, 95vw);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #2223;
+}
+dialog > div {
+  justify-content: space-between;
+  font-size: 24px;
+}
+h2 {
+  font-size: 20px;
+  margin: 0;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  row-gap: 12px;
+}
+dd {
+  text-align: right;
+  margin: 0;
+  color: light-dark(#666, #bfc0c6);
+}
+@media (max-width: 680px) {
+  header {
+    font-size: 0;
+    left: 10px;
+    top: 16px;
+  }
+  #tools,
+  #history {
+    top: 10px;
+  }
+  #history {
+    right: 8px;
+  }
+  #tools {
+    left: 40%;
+  }
+  .panel {
+    padding: 4px;
+    gap: 1px;
+  }
+  button {
+    min-width: 33px;
+    height: 34px;
+  }
+  #history b,
+  #history button:last-child,
+  #count {
+    display: none;
+  }
+  #layers {
+    top: 64px;
+  }
+  #zoom {
+    bottom: 12px;
+    left: 12px;
+  }
+}
+@media (max-height: 520px) {
+  #empty img {
+    display: none;
+  }
+}
+#file-toggle {
+  pointer-events: auto;
+  letter-spacing: inherit;
+  gap: 6px;
+  padding: 0 4px;
+  margin-left: -4px;
+}
+#file-menu {
+  color: inherit;
+  inset: 76px auto auto 20px;
+  margin: 0;
+  padding: 8px;
+  width: 230px;
+  max-height: calc(100dvh - 90px);
+  touch-action: pan-y;
+}
+#file-menu button {
+  justify-content: space-between;
+  padding: 0 10px;
+  width: 100%;
+  height: 34px;
+}
+#file-menu span,
+#file-menu label {
+  font-size: 12px;
+  color: light-dark(#706f69, #bfc0c6);
+}
+#file-menu label {
+  display: block;
+  margin: 10px 8px 4px;
+}
+#file-menu input,
+#file-menu select {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  background: light-dark(#f5f4f1, #36373b);
+  padding: 9px;
+  border: none;
+  border-radius: 8px;
+}
+#file-menu input {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+#file-menu hr {
+  border: none;
+  border-top: 1px solid light-dark(#e6e5e2, #44454b);
+}
+@media (max-width: 680px) {
+  #file-menu {
+    inset: 60px auto auto 8px;
+  }
+  #file-toggle {
+    gap: 0;
+  }
+}

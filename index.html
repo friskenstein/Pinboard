@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>Pinboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main id="canvas" aria-label="Image canvas">
+      <div id="world"></div>
+      <div id="selection" hidden>
+        <i data-corner="nw"></i><i data-corner="ne"></i><i data-corner="sw"></i
+        ><i data-corner="se"></i>
+      </div>
+    </main>
+    <header>
+      <button
+        id="file-toggle"
+        popovertarget="file-menu"
+        title="File"
+        aria-label="File"
+      >
+        <svg width="35" height="36" viewBox="0 0 36 36">
+          <g stroke="#22221f" stroke-width="2.2">
+            <rect
+              x="4"
+              y="6"
+              width="21"
+              height="25"
+              rx="4"
+              transform="rotate(-13 14 18)"
+              fill="white"
+            />
+            <rect
+              x="11"
+              y="5"
+              width="21"
+              height="25"
+              rx="4"
+              transform="rotate(12 21 17)"
+              fill="#ff754e"
+            />
+          </g></svg
+        >Pinboard
+        <svg width="16" height="16" viewBox="0 0 16 16">
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            stroke-width="1.7"
+            fill="none"
+          />
+        </svg>
+      </button>
+    </header>
+    <div id="file-menu" popover>
+      <input
+        id="board-name"
+        aria-label="Board name"
+        maxlength="100"
+        autocomplete="off"
+      />
+      <button data-file="new">New board</button>
+      <button data-file="open">Open…</button>
+      <button data-file="save">Save</button>
+      <button data-file="as">Save as…</button>
+      <hr />
+      <button data-file="png">Export PNG</button>
+      <button data-file="copy">Copy as image</button>
+      <hr />
+      <label for="boards">Local boards</label>
+      <select id="boards"></select>
+    </div>
+    <input id="open-board" type="file" accept=".pinboard" hidden />
+    <nav class="panel" id="tools" aria-label="Tools"></nav>
+    <nav
+      class="panel"
+      id="history"
+      aria-label="History and help"
+    ></nav>
+    <section id="empty">
+      <img src="photos.svg" width="244" height="182" alt="" />
+      <h1>Paste an image to start</h1>
+      <p>Drop images here or press <kbd class="mod">⌘</kbd> <kbd>V</kbd></p>
+      <button data-action="add"><span>＋</span> Add images</button>
+    </section>
+    <nav class="panel" id="layers" aria-label="Selected image" hidden></nav>
+    <nav class="panel" id="zoom" aria-label="Zoom"></nav>
+    <div id="count"></div>
+    <input id="files" type="file" accept="image/*" multiple hidden />
+    <div role="status" id="toast" hidden></div>
+    <dialog>
+      <div>
+        <h2>Shortcuts</h2>
+        <button aria-label="Close" onclick="this.closest('dialog').close()">
+          ×
+        </button>
+      </div>
+      <dl></dl>
+    </dialog>
+  </body>
+</html>
